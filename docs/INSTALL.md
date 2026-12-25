@@ -24,3 +24,15 @@ become actionable once the isolated compatibility and runtime tests pass.
 **Remaining validation:** matching SDK version, real isolated installation,
 permissioned ticket round trip and durable sync. Until those tests pass,
 the package is not production-ready.
+
+
+## Read-only preview in the plugin
+
+After configuring and confirming a healthy protected credential, select
+**Preview recent tickets** in the dashboard or connector settings page.
+This makes one bounded, authenticated GET request and shows at most ten ticket
+IDs, titles and statuses. The plugin does not import those tickets into
+Paperclip, create issues, submit proposals, or start background polling.
+Results are not automatically refreshed and never include requester names or
+ticket descriptions. Host compatibility still needs verification in an
+isolated install before enabling this on the real Paperclip instance.

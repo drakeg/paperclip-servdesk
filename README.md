@@ -1,10 +1,12 @@
 # ServDesk Connector for Paperclip
 
-[![CI](https://github.com/drakeg/paperclip-servdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/drakeg/paperclip-servdesk/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/drakeg/paperclip-servdesk)](LICENSE) [![Issues](https://img.shields.io/github/issues/drakeg/paperclip-servdesk)](https://github.com/drakeg/paperclip-servdesk/issues) [![Pull requests](https://img.shields.io/github/issues-pr/drakeg/paperclip-servdesk)](https://github.com/drakeg/paperclip-servdesk/pulls)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)](package.json) [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D24.11-339933?logo=nodedotjs&logoColor=white)](package.json) [![Paperclip SDK](https://img.shields.io/badge/Paperclip_SDK-2026.1221.0-555555)](package.json) [![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](package.json)
+
+[![Plugin CI](https://github.com/drakeg/paperclip-servdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/drakeg/paperclip-servdesk/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/drakeg/paperclip-servdesk)](LICENSE) [![Issues](https://img.shields.io/github/issues/drakeg/paperclip-servdesk)](https://github.com/drakeg/paperclip-servdesk/issues) [![Pull requests](https://img.shields.io/github/issues-pr/drakeg/paperclip-servdesk)](https://github.com/drakeg/paperclip-servdesk/pulls)
 
 Independent, self-hostable Paperclip plugin integrating [ServDesk](https://github.com/drakeg/tickets) support tickets with AI-agent workflows and human review.
 
-**Development status:** Early integration MVP. No production release, live installation, or customer pilot is claimed. The user will install the verified release into the existing Paperclip instance from the dedicated Paperclip chat.
+**Development status:** Manual connection diagnostics and ticket preview are implemented as opt-in actions; issue linking and writeback remain unimplemented. Early integration MVP. No production release, live installation, or customer pilot is claimed. The user will install the verified release into the existing Paperclip instance from the dedicated Paperclip chat.
 
 Read [SPRINTS.md](SPRINTS.md), [BACKLOG.md](BACKLOG.md), and [AGENTS.md](AGENTS.md) for scope, compatibility, security and test acceptance criteria.
 

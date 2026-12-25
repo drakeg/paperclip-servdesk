@@ -113,3 +113,49 @@ export async function testConnection(
     capabilities: capabilities.filter((v): v is string => typeof v === "string")
   };
 }
+
+/**
+ * Fetch only the non-sensitive list projection. Ticket description and
+ * requestor are deliberately never returned to the Paperclip dashboard.
+ * No mutations or implicit background synchronization.
+ */
+export async function previewTickets(
+  http: HttpClient,
+  base: URL,
+  bearer: string,
+  limit = 10
+): Promise<{tickets: ServDeskTicket[]; hasMore: boolean}> {
+  if (!/^sd1_[A-Za-z0-9_-]{43}$/.test(bearer)) {
+    throw new Error("Invalid ServDesk credential format");
+  }
+  if (!Number.isInteger(limit) || limit < 1 || limit > 20) {
+    throw new Error("Ticket preview limit must be 1–20");
+  }
+  const result = await getJson(http, serviceEndpoint(base, "tickets/?limit=" + limit), bearer);
+  if (!result || typeof result !== "object" ||
+      (result as {contract?: unknown}).contract !== "integration.v1" ||
+      !Array.isArray((result as {items?: unknown}).items)) {
+    throw new Error("Incompatible ServDesk ticket preview");
+  }
+  const source = result as {items: unknown[]; has_more?: unknown};
+  if (source.items.length > limit) throw new Error("ServDesk returned excessive ticket data");
+  const tickets = source.items.map((item) => {
+    if (!item || typeof item !== "object") throw new Error("Invalid ServDesk ticket");
+    const row = item as Record<string, unknown>;
+    if (typeof row.id !== "number" || !Number.isSafeInteger(row.id) || row.id < 1 ||
+        row.external_id !== "servdesk:ticket:" + row.id ||
+        typeof row.summary !== "string" || row.summary.length > 200 ||
+        (row.status !== "open" && row.status !== "closed") ||
+        typeof row.web_path !== "string" || !/^\/issues\/issues\/[0-9]+\/$/.test(row.web_path)) {
+      throw new Error("Invalid ServDesk ticket projection");
+    }
+    return {
+      id: row.id,
+      external_id: row.external_id as string,
+      summary: row.summary,
+      status: row.status as "open" | "closed",
+      web_path: row.web_path
+    };
+  });
+  return { tickets, hasMore: source.has_more === true };
+}
