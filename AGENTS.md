@@ -17,3 +17,12 @@ core repositories from this plugin branch. Follow the current
   badges. Never hardcode passing CI or claim unsupported versions.
 - Keep SPRINTS.md, BACKLOG.md, RELEASES.md and CONTRIBUTING.md current.
 - Protect local customer secrets and data; avoid paid services by default.
+
+
+## Read-only preview rules
+
+A preview must be triggered manually and must use only the bounded ticket-list
+projection. Never display requestor, description, raw auth headers or secrets
+in the UI. Validate the host's JSON shape and maximum rows. React should
+render summary as escaped text, not HTML. Never fetch on mount before an
+operator confirms configuration; no background syncing is authorized.
