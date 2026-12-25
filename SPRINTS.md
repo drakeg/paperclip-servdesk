@@ -1,6 +1,6 @@
 # Sprints
 
-## Sprint 1 — Native Paperclip connector foundation (in review)
+## Sprint 1 — Native Paperclip connector foundation (merged #1; CI verified)
 
 Target: installable, independent, public Paperclip package, official SDK v1,
 settings-based URL and protected secret reference, opt-in network connection
@@ -12,10 +12,19 @@ for TLS/URL restrictions and redirect safeguards, GitHub CI green. Independently
 verify actual installation against a **matching, isolated Paperclip version**
 before declaring release ready. The existing running Paperclip remains unchanged.
 
-## Sprint 2 — Read-only Ticket Preview (planned)
+## Sprint 2 — Read-only Ticket Preview (in review)
 
-Provide a browsable, explicitly refreshed ticket preview in the settings UI,
-using bounded pagination and redaction. Test unauthorized and offline states.
+Extend the native plugin with an explicitly requested preview of up to ten
+recent ServDesk tickets in the Paperclip dashboard/settings UI. Only safe
+list-projection fields (ticket ID, escaped summary, open/closed status) are
+shown. The worker uses the configured protected bearer secret, refuses
+redirects, validates ticket IDs and known relative paths, bounds both number
+and size of results, and discards sensitive requestor/description fields.
+
+Acceptance: no automatic remote reads on UI load, no background sync or
+mutations, no token returned to the UI; unit tests prove field minimization,
+validation and redirect refusal. CI typecheck, Vitest and SDK bundling pass.
+The existing Paperclip installation is not modified.
 
 ## Sprint 3 — Durable, idempotent issue linking (planned)
 
