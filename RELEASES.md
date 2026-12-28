@@ -8,3 +8,5 @@ Sprint 3 introduces explicit manual issue imports, but no production release; a 
 Sprint 4 adds opt-in supervised status proposals and manual status queries. No isolated Paperclip–ServDesk installation or production release has been verified.
 
 Sprint 5A adds real loopback HTTP integration tests and a disposable Docker Compose test job. Full isolated Paperclip host installation, release compatibility and LAN verification remain release blockers.
+
+Sprint 5B adds official SDK test-harness coverage for worker lifecycle and action routing. This still does not validate live host installation or authorizes a tagged production release.
