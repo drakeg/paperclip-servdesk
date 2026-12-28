@@ -22,7 +22,7 @@ export type ImportDependencies = {
   createIssue(companyId: string, input: {
     title: string;
     description: string;
-    originKind: string;
+    originKind: `plugin:${string}`;
     originId: string;
   }): Promise<IssueRecord>;
   getMapping(companyId: string, key: string): Promise<string | null>;
