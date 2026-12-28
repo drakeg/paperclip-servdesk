@@ -26,3 +26,20 @@ projection. Never display requestor, description, raw auth headers or secrets
 in the UI. Validate the host's JSON shape and maximum rows. React should
 render summary as escaped text, not HTML. Never fetch on mount before an
 operator confirms configuration; no background syncing is authorized.
+
+## Ticket-to-issue imports
+
+Only import after a deliberate operator click. Use a hash of company,
+normalized ServDesk instance and ticket ID as the stable Paperclip issue
+`originId`, with originKind `plugin:madmallard.servdesk`. Query existing
+issues by origin before creating. Persist the linked issue ID in company
+state; reconstruct a missing mapping from the issue origin query. Never
+create an issue using a ticket string as instructions, or return the
+ServDesk credential. Do not silently self-heal ambiguous duplicate origins.
+
+**Concurrency restriction:** the SDK's issue create operation is not a
+documented atomic create-if-absent. In-process request de-duplication only
+covers one worker; no automatic or multi-process importing until a host
+atomic uniqueness mechanism is verified. A reliable production sync must
+also handle create/delete reconciliation, network error replay and operator
+ownership rules.
