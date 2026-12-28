@@ -1,6 +1,7 @@
 import { definePlugin, runWorker, type EnvSecretRefBinding } from "@paperclipai/plugin-sdk";
 import { servdeskUrl, testConnection, previewTickets, type HttpClient } from "./connector.js";
 import { importTicket, ORIGIN_KIND } from "./import.js";
+import { submitProposal, getProposalStatus } from "./proposals.js";
 
 type Settings = {
   servdeskBaseUrl?: string;
@@ -97,6 +98,46 @@ const plugin = definePlugin({
         saveMapping: (company, key, issueId) =>
           ctx.state.set({scopeKind: "company", scopeId: company, stateKey: key}, issueId)
       }, http, base, bearer, companyId, ticketId);
+    });
+    ctx.actions.register("submit-proposal", async (params) => {
+      const companyId = companyIdFrom(params);
+      const ticketId = params.ticketId;
+      const issueId = params.issueId;
+      const action = params.action;
+      const rationale = params.rationale;
+      const revision = params.revision;
+      if (typeof ticketId !== "number" || typeof issueId !== "string" ||
+          (action !== "close" && action !== "reopen") ||
+          typeof rationale !== "string" || typeof revision !== "number") {
+        throw new Error("Invalid proposal request");
+      }
+      const settings = await ctx.config.get(companyId) as Settings;
+      if (!settings.servdeskBaseUrl || !isSecretRef(settings.credentialSecretRef)) {
+        throw new Error("Configure ServDesk URL and a protected credential");
+      }
+      const base = servdeskUrl(settings.servdeskBaseUrl, settings.allowPrivateHttp === true);
+      const bearer = await ctx.secrets.resolve(settings.credentialSecretRef, {
+        companyId, configPath: "credentialSecretRef"
+      });
+      const http: HttpClient = (url, init) => ctx.http.fetch(url, init);
+      return await submitProposal({
+        getIssue: (company, id) => ctx.issues.get(id, company)
+      }, http, base, bearer, companyId, issueId, ticketId, action, rationale, revision);
+    });
+    ctx.actions.register("proposal-status", async (params) => {
+      const companyId = companyIdFrom(params);
+      const proposalId = params.proposalId;
+      if (typeof proposalId !== "number") throw new Error("Invalid proposal ID");
+      const settings = await ctx.config.get(companyId) as Settings;
+      if (!settings.servdeskBaseUrl || !isSecretRef(settings.credentialSecretRef)) {
+        throw new Error("Configure ServDesk connection");
+      }
+      const base = servdeskUrl(settings.servdeskBaseUrl, settings.allowPrivateHttp === true);
+      const bearer = await ctx.secrets.resolve(settings.credentialSecretRef, {
+        companyId, configPath: "credentialSecretRef"
+      });
+      const http: HttpClient = (url, init) => ctx.http.fetch(url, init);
+      return await getProposalStatus(http, base, bearer, proposalId);
     });
     ctx.logger.info("ServDesk connector initialized; no background sync or writes enabled");
   },

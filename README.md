@@ -6,7 +6,7 @@
 
 Independent, self-hostable Paperclip plugin integrating [ServDesk](https://github.com/drakeg/tickets) support tickets with AI-agent workflows and human review.
 
-**Development status:** Manual connection diagnostics, ticket preview and manual ticket-to-issue linking are implemented as opt-in actions; automatic sync and writeback remain unimplemented. Early integration MVP. No production release, live installation, or customer pilot is claimed. The user will install the verified release into the existing Paperclip instance from the dedicated Paperclip chat.
+**Development status:** Manual connection diagnostics, ticket preview and manual ticket-to-issue linking are implemented as opt-in actions; automatic sync and direct writeback remain unimplemented; manually submitted close/reopen suggestions require ServDesk human approval. Early integration MVP. No production release, live installation, or customer pilot is claimed. The user will install the verified release into the existing Paperclip instance from the dedicated Paperclip chat.
 
 Read [SPRINTS.md](SPRINTS.md), [BACKLOG.md](BACKLOG.md), and [AGENTS.md](AGENTS.md) for scope, compatibility, security and test acceptance criteria.
 

@@ -26,7 +26,7 @@ mutations, no token returned to the UI; unit tests prove field minimization,
 validation and redirect refusal. CI typecheck, Vitest and SDK bundling pass.
 The existing Paperclip installation is not modified.
 
-## Sprint 3 — Explicit ticket-to-issue linking (in review)
+## Sprint 3 — Explicit ticket-to-issue linking (merged, PR #12)
 
 Implement an **operator-triggered** action in the ticket preview to import a
 selected ServDesk ticket into the active Paperclip company using the SDK
@@ -48,11 +48,25 @@ across multiple worker processes**; multi-worker automation remains blocked
 until atomic host idempotency is available and tested. This Sprint is a
 manual pilot-only link, not production sync.
 
-## Sprint 4 — Supervised status suggestions (planned)
+## Sprint 4 — Human-reviewed ticket proposals (in review)
 
-Submit close/reopen drafts to ServDesk's review queue with scope-specific
-credentials. Preserve idempotency and display final approved/rejected/stale
-status. No direct agent approval rights.
+Add a manual proposal form alongside tickets already imported to Paperclip.
+Workers verify the Paperclip issue's company-scoped ServDesk origin before
+posting a close/reopen suggestion to ServDesk's `integration.v1` proposals
+API. A ServDesk credential must separately hold `can_propose` and
+`issues.add_integrationproposal`. The plugin cannot approve proposals or
+alter ticket status. The request ID is deterministic from company, instance,
+linked issue, ticket, action, reason and an explicit draft revision. Repeating
+the same draft reuses the ServDesk proposal; incrementing the revision starts
+a fresh human-review proposal. Display pending/approved/rejected/stale status
+from a scoped read-only GET.
+
+Acceptance: tests cover schema validation, idempotency, revisions, wrong
+company/issue origin, invalid and absent permissions, and GET-only status
+queries; CI typecheck/Vitest/build pass on Node 24 and 26. No automatic
+proposal, background sync, or AI writeback. The ServDesk reviewer continues
+to have the only authority to change the ticket. Isolated multi-app test and
+release remain planned.
 
 ## Sprint 5 — Release, install and pilot handoff (planned)
 

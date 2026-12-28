@@ -53,3 +53,20 @@ records produces an error requiring manual review.
 not document a cross-worker atomic issue creation idempotency key. Automated
 sync stays disabled until this is addressed and verified. This is a manual,
 synthetic-ticket pilot capability, not permission for live customer writes.
+
+## Human-reviewed close/reopen suggestions
+
+After manually linking a **synthetic** ticket to a Paperclip company issue,
+enter the rationale and choose **Suggest close** or **Suggest reopen**.
+This sends a proposal, not a ticket status change. The ServDesk integration
+credential additionally requires the `can_propose` flag and Django
+`issues.add_integrationproposal` permission; it must **not** have ticket
+edit permissions. A reviewable draft appears in ServDesk's
+`/issues/reviews/` queue. An authorized human reviewer there chooses
+Approve or Reject and ServDesk enforces audit/stale protections. Return to
+the plugin and press **Refresh review status** to see the result.
+
+Retries with the same ticket, linked issue, action, rationale and draft
+version produce the same idempotency reference. Increment the visible
+draft version only when deliberately creating a new proposal. This is
+manual and opt-in; no automatic agent processing, sync or customer rollout.

@@ -43,3 +43,16 @@ covers one worker; no automatic or multi-process importing until a host
 atomic uniqueness mechanism is verified. A reliable production sync must
 also handle create/delete reconciliation, network error replay and operator
 ownership rules.
+
+## Supervised proposal boundaries
+
+A Paperclip issue may submit a ServDesk close/reopen suggestion only when its
+`originKind` and `originId` match the selected company, ServDesk instance
+and ticket. POST only to `/api/integrations/v1/proposals/` with the scoped
+protected credential and a stable, content/revision-derived
+`external_ref`. Do not expose human approval through Paperclip, do not
+change ticket status from an agent, and do not submit on page load.
+A draft revision is an explicit operator decision; retrying the same draft
+must reuse the same external reference. Poll only the issuing credential's
+`GET /proposals/{id}/` to learn pending/approved/rejected/stale outcomes.
+Always treat rationale as untrusted text and avoid token logging.
