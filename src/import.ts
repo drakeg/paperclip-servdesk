@@ -8,7 +8,7 @@
  * multiple plugin workers until the host provides an atomic create-if-absent.
  */
 import { createHash } from "node:crypto";
-import { previewTickets, type HttpClient, type ServDeskTicket, serviceEndpoint } from "./connector.js";
+import { type HttpClient, type ServDeskTicket, serviceEndpoint } from "./connector.js";
 
 export const ORIGIN_KIND = "plugin:madmallard.servdesk";
 export type IssueRecord = {
@@ -50,7 +50,6 @@ async function fetchOneTicket(http: HttpClient, base: URL, bearer: string, ticke
   if (!Number.isSafeInteger(ticketId) || ticketId < 1) {
     throw new Error("Ticket ID must be a positive integer");
   }
-  const limit = 1;
   const afterId = ticketId - 1;
   // Import uses only the established minimal GET list projection.
   const url = serviceEndpoint(base, "tickets/?after_id=" + afterId + "&limit=1&status=all");
