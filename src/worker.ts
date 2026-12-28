@@ -1,5 +1,6 @@
 import { definePlugin, runWorker, type EnvSecretRefBinding } from "@paperclipai/plugin-sdk";
 import { servdeskUrl, testConnection, previewTickets, type HttpClient } from "./connector.js";
+import { importTicket, ORIGIN_KIND } from "./import.js";
 
 type Settings = {
   servdeskBaseUrl?: string;
@@ -63,6 +64,39 @@ const plugin = definePlugin({
       });
       const http: HttpClient = (url, init) => ctx.http.fetch(url, init);
       return await previewTickets(http, base, bearer, 10);
+    });
+    ctx.actions.register("import-ticket", async (params) => {
+      const companyId = companyIdFrom(params);
+      const ticketId = params.ticketId;
+      if (typeof ticketId !== "number" || !Number.isSafeInteger(ticketId) || ticketId < 1) {
+        throw new Error("Select a valid ServDesk ticket");
+      }
+      const settings = await ctx.config.get(companyId) as Settings;
+      if (!settings.servdeskBaseUrl || !isSecretRef(settings.credentialSecretRef)) {
+        throw new Error("Configure ServDesk URL and a protected secret reference");
+      }
+      const base = servdeskUrl(settings.servdeskBaseUrl, settings.allowPrivateHttp === true);
+      const bearer = await ctx.secrets.resolve(settings.credentialSecretRef, {
+        companyId,
+        configPath: "credentialSecretRef"
+      });
+      const http: HttpClient = (url, init) => ctx.http.fetch(url, init);
+      return await importTicket({
+        listExisting: (company, originId) => ctx.issues.list({
+          companyId: company, originKind: ORIGIN_KIND, originId, limit: 2
+        }),
+        getIssue: (company, issueId) => ctx.issues.get(issueId, company),
+        createIssue: (company, input) => ctx.issues.create({
+          companyId: company,
+          ...input
+        }),
+        getMapping: async (company, key) => {
+          const value = await ctx.state.get({scopeKind: "company", scopeId: company, stateKey: key});
+          return typeof value === "string" && value.length > 0 ? value : null;
+        },
+        saveMapping: (company, key, issueId) =>
+          ctx.state.set({scopeKind: "company", scopeId: company, stateKey: key}, issueId)
+      }, http, base, bearer, companyId, ticketId);
     });
     ctx.logger.info("ServDesk connector initialized; no background sync or writes enabled");
   },
