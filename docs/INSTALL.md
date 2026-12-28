@@ -36,3 +36,20 @@ Paperclip, create issues, submit proposals, or start background polling.
 Results are not automatically refreshed and never include requester names or
 ticket descriptions. Host compatibility still needs verification in an
 isolated install before enabling this on the real Paperclip instance.
+
+## Manual linking — pre-release pilot
+
+After a protected credential and URL are configured, select **Preview recent
+tickets**, then **Import to Paperclip** beside a synthetic test ticket.
+The action creates one Paperclip company issue with a stable opaque origin
+based on company, installation and ticket ID. It persists an issue mapping
+and recovers missing mappings by querying Paperclip origin fields on
+a later explicit retry. The issue contains a ticket reference and status,
+not the requestor or description. Repeated clicks in a single worker are
+coalesced; existing origin matches are reused. A mismatch or multiple origin
+records produces an error requiring manual review.
+
+**Do not use concurrent multi-worker imports:** the current host SDK does
+not document a cross-worker atomic issue creation idempotency key. Automated
+sync stays disabled until this is addressed and verified. This is a manual,
+synthetic-ticket pilot capability, not permission for live customer writes.
