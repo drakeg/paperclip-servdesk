@@ -71,7 +71,9 @@ async function fetchOneTicket(http: HttpClient, base: URL, bearer: string, ticke
       !Array.isArray((json as { items?: unknown }).items)) throw new Error("Invalid ticket contract");
   const page = json as { items: unknown[] };
   if (page.items.length !== 1) throw new Error("ServDesk ticket not found");
-  const row = page.items[0] as Record<string, unknown>;
+  const item = page.items[0];
+  if (!item || typeof item !== "object" || Array.isArray(item)) throw new Error("Invalid ticket projection");
+  const row = item as Record<string, unknown>;
   if (row.id !== ticketId || row.external_id !== "servdesk:ticket:" + ticketId ||
       typeof row.summary !== "string" || row.summary.length > 200 ||
       (row.status !== "open" && row.status !== "closed") ||
@@ -136,7 +138,9 @@ export function importTicket(
   ticketId: number
 ): Promise<ImportResult> {
   if (!/^sd1_[A-Za-z0-9_-]{43}$/.test(bearer)) return Promise.reject(new Error("Missing integration credential"));
-  const key = ticketOriginId(companyId, base, ticketId);
+  let key: string;
+  try { key = ticketOriginId(companyId, base, ticketId); }
+  catch (error) { return Promise.reject(error); }
   const prior = inflight.get(key);
   if (prior) return prior;
   const work = importTicketOnce(deps, http, base, bearer, companyId, ticketId);
