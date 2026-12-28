@@ -10,6 +10,10 @@ const manifest: PaperclipPluginManifestV1 = {
   categories: ["connector", "ui"],
   capabilities: [
     "http.outbound",
+    "issues.read",
+    "issues.create",
+    "plugin.state.read",
+    "plugin.state.write",
     "secrets.read-ref",
     "instance.settings.register",
     "ui.dashboardWidget.register"

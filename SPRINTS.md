@@ -12,7 +12,7 @@ for TLS/URL restrictions and redirect safeguards, GitHub CI green. Independently
 verify actual installation against a **matching, isolated Paperclip version**
 before declaring release ready. The existing running Paperclip remains unchanged.
 
-## Sprint 2 — Read-only Ticket Preview (in review)
+## Sprint 2 — Read-only Ticket Preview (complete, PR #3)
 
 Extend the native plugin with an explicitly requested preview of up to ten
 recent ServDesk tickets in the Paperclip dashboard/settings UI. Only safe
@@ -26,11 +26,27 @@ mutations, no token returned to the UI; unit tests prove field minimization,
 validation and redirect refusal. CI typecheck, Vitest and SDK bundling pass.
 The existing Paperclip installation is not modified.
 
-## Sprint 3 — Durable, idempotent issue linking (planned)
+## Sprint 3 — Explicit ticket-to-issue linking (in review)
 
-Map (company, ServDesk instance, ticket) to exactly one Paperclip issue.
-Use host issues API, retry/replay and durable checkpoints. Require a human
-to enable sync; do not expose unchecked agent code execution.
+Implement an **operator-triggered** action in the ticket preview to import a
+selected ServDesk ticket into the active Paperclip company using the SDK
+issues API. Every issue has a stable source originKind/originId based on
+(company, normalized ServDesk installation URL, ticket ID). Store the
+issue ID in company-scoped Paperclip state; reconcile a lost cache from
+the issue origin query, including after a worker restart or failed state write.
+Reject multiple matching origins for manual intervention; reject unexpected
+ServDesk JSON, mismatched ticket IDs and malformed credentials. Do not
+write back to ServDesk, start background polling, auto-assign agents or
+execute ticket text.
+
+Acceptance: typecheck, tests for retry, company/instance isolation,
+duplicate clicks, crash recovery, bad remote payload, no private field
+leakage, and SDK worker/bundle build. Important concurrency limitation:
+the SDK offers a non-atomic check-then-create issue API. The action
+serializes within one worker but **does not promise exactly-once behavior
+across multiple worker processes**; multi-worker automation remains blocked
+until atomic host idempotency is available and tested. This Sprint is a
+manual pilot-only link, not production sync.
 
 ## Sprint 4 — Supervised status suggestions (planned)
 
