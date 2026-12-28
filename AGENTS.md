@@ -56,3 +56,15 @@ A draft revision is an explicit operator decision; retrying the same draft
 must reuse the same external reference. Poll only the issuing credential's
 `GET /proposals/{id}/` to learn pending/approved/rejected/stale outcomes.
 Always treat rationale as untrusted text and avoid token logging.
+
+## Integration test layers
+
+`tests/roundtrip.test.ts` drives a real ephemeral HTTP listener on loopback,
+with entirely synthetic ServDesk fixtures and an in-memory Paperclip stand-in.
+This verifies HTTP transport, request contracts and approval boundaries but
+does **not** establish plugin installation compatibility or production
+durability. `docker compose run --rm plugin-integration-tests` must run
+Node24 tests/build in an isolated one-shot container. No network ports are
+published because the fixture listens only inside the test job; never
+suggest this as an accessible Paperclip/ServDesk LAN deployment. Real host
+installation and browser workflow remain required for a release.
