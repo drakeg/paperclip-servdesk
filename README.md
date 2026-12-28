@@ -8,6 +8,24 @@ Independent, self-hostable Paperclip plugin integrating [ServDesk](https://githu
 
 **Development status:** Manual connection diagnostics, ticket preview and manual ticket-to-issue linking are implemented as opt-in actions; automatic sync and direct writeback remain unimplemented; manually submitted close/reopen suggestions require ServDesk human approval. Early integration MVP. No production release, live installation, or customer pilot is claimed. The user will install the verified release into the existing Paperclip instance from the dedicated Paperclip chat.
 
+## Test the connector locally
+
+```bash
+pnpm install --no-frozen-lockfile
+pnpm check
+docker compose run --rm plugin-integration-tests
+```
+
+CI runs TypeScript, Vitest, SDK build and the isolated Docker Compose synthetic
+HTTP test on **both Node 24 and Node 26**. The official SDK test harness
+also verifies the actual worker action registrations. These tests never
+connect to your running Paperclip or ServDesk installations.
+
+**Release gate:** full plugin installation and browser workflows against
+an isolated real Paperclip host plus ServDesk, atomic multi-worker import
+idempotency or a verified single-worker pilot restriction, rollback testing,
+and private-LAN connectivity verification are still outstanding.
+
 Read [SPRINTS.md](SPRINTS.md), [BACKLOG.md](BACKLOG.md), and [AGENTS.md](AGENTS.md) for scope, compatibility, security and test acceptance criteria.
 
 This plugin is an independent package. It does not bundle or modify Paperclip, Workstead, Tickets or Hindsight. Maintained by Mad Mallard Solutions.
