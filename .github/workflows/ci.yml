@@ -30,6 +30,12 @@ jobs:
 
   docker-integration-smoke:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["24", "26"]
+    env:
+      NODE_IMAGE: node:${{ matrix.node }}-bookworm-slim
     steps:
       - uses: actions/checkout@v7
       - name: Execute synthetic HTTP round trip in Docker Compose
