@@ -17,6 +17,7 @@ function ConnectionPanel({ companyId }: { companyId: string }) {
   );
   const run = usePluginAction("test-connection");
   const preview = usePluginAction("preview-tickets");
+  const importOne = usePluginAction("import-ticket");
   const [tickets, setTickets] = useState<{tickets: Array<{id:number;summary:string;status:string}>;hasMore:boolean} | null>(null);
   const [result, setResult] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
@@ -59,10 +60,25 @@ function ConnectionPanel({ companyId }: { companyId: string }) {
       <ul style={{display: "grid", gap: 6, paddingLeft: 20}}>
         {tickets.tickets.map(ticket => <li key={ticket.id}>
           <strong>#{ticket.id}</strong> — {ticket.summary} <small>({ticket.status})</small>
+          {" "}<button type="button" disabled={checking}
+            aria-label={"Import ServDesk ticket " + ticket.id + " into Paperclip"}
+            onClick={() => {
+              setChecking(true); setResult(null);
+              void importOne({companyId, ticketId: ticket.id}).then(
+                (out) => {
+                  const link = out as {created:boolean;issueId:string};
+                  setResult(link.created
+                    ? "Paperclip issue created: " + link.issueId
+                    : "Already linked to Paperclip issue: " + link.issueId);
+                },
+                () => setResult("Import failed or needs manual reconciliation. No automatic retry was started.")
+              ).finally(() => setChecking(false));
+            }}>Import to Paperclip</button>
         </li>)}
       </ul>
       {tickets.hasMore && <p style={{fontSize: 12}}>Showing up to 10 tickets. More are available in ServDesk.</p>}
     </div>}
+    <p style={{fontSize: 12}}>Import requires an explicit click. Existing links are reused by company and ServDesk instance. Never import the same ticket concurrently from multiple workers.</p>
     <p style={{fontSize: 12}}>Configure the instance URL and select a protected secret reference
       in Paperclip plugin settings. No ticket mutations are performed by this test.</p>
   </section>;
