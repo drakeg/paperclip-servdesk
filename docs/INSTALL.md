@@ -70,3 +70,13 @@ Retries with the same ticket, linked issue, action, rationale and draft
 version produce the same idempotency reference. Increment the visible
 draft version only when deliberately creating a new proposal. This is
 manual and opt-in; no automatic agent processing, sync or customer rollout.
+
+## Synthetic Docker Compose smoke test
+
+Run `docker compose run --rm plugin-integration-tests` on a development
+machine with Docker Compose. It installs open-source Node24 tooling and
+runs typecheck, tests, and build, including a real loopback HTTP round trip
+against a **synthetic** ServDesk fixture. This one-shot job exposes no
+network port, writes no customer data, and makes no request to either
+running installation. A passing synthetic test does not prove actual
+Paperclip SDK installation, production TLS, or LAN accessibility.

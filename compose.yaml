@@ -1,0 +1,14 @@
+# Disposable, one-shot synthetic integration test. No listening service or
+# customer data, therefore no LAN port is needed.
+services:
+  plugin-integration-tests:
+    image: node:24-bookworm-slim
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      CI: "true"
+    command:
+      - sh
+      - -lc
+      - npm install -g pnpm@12.31.0 && pnpm install --no-frozen-lockfile && pnpm check
