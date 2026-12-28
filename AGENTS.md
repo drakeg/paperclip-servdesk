@@ -68,3 +68,12 @@ Node24 tests/build in an isolated one-shot container. No network ports are
 published because the fixture listens only inside the test job; never
 suggest this as an accessible Paperclip/ServDesk LAN deployment. Real host
 installation and browser workflow remain required for a release.
+
+## Paperclip native SDK contract checks
+
+Every change to worker action registration, manifest permissions or origin
+linkage must run `tests/sdk-harness.test.ts` through the official Paperclip
+`createTestHarness`. Unlike isolated HTTP fixtures, this exercises the
+actual worker's lifecycle, host action handlers, scoped issue state and
+manifest capability enforcement. Still do not equate these results with
+a real installed Paperclip server, deployment, or browser session.

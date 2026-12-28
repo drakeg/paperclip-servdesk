@@ -68,7 +68,7 @@ proposal, background sync, or AI writeback. The ServDesk reviewer continues
 to have the only authority to change the ticket. Isolated multi-app test and
 release remain planned.
 
-## Sprint 5A — Real HTTP synthetic integration and Docker smoke (in review)
+## Sprint 5A — Real HTTP synthetic integration and Docker smoke (merged, PR #14)
 
 Use an ephemeral localhost HTTP server implementing the documented ServDesk
 integration.v1 health, authenticated ticket list, proposal POST, and proposal
@@ -83,7 +83,22 @@ Acceptance: Node 24+26 typecheck/Vitest/plugin build and Docker smoke pass.
 Keep clear distinction between synthetic HTTP fixture and a full deployed
 Paperclip/ServDesk workflow; no production install or release is asserted.
 
-## Sprint 5B — Isolated real host/plugin install and release (planned)
+## Sprint 5B — Official SDK action contract tests (in review)
+
+Verify the actual plugin worker's registered actions using the official
+`@paperclipai/plugin-sdk` `createTestHarness`, not merely a homegrown
+issue-store stub. Drive opt-in test connection, ticket preview, issue import,
+idempotent retry, scope-specific proposal and read-only status query through
+the SDK's action dispatcher. Verify manifest permissions, persisted issue
+origin metadata, secret omission from logs and no direct approvals.
+Test fail-closed behavior when no protected credential ref is configured.
+
+Acceptance: Node24 + Node26 Vitest/typecheck/plugin build and disposable
+Docker Compose CI pass with the new harness test. This proves SDK surface
+compatibility with the pinned test package but not a real installed Paperclip
+server or browser UI.
+
+## Sprint 5C — Isolated real host/plugin install and release (planned)
 
 Start a disposable Paperclip host compatible with the pinned SDK and a
 disposable ServDesk Django instance. Verify native plugin installation,
