@@ -83,7 +83,7 @@ Acceptance: Node 24+26 typecheck/Vitest/plugin build and Docker smoke pass.
 Keep clear distinction between synthetic HTTP fixture and a full deployed
 Paperclip/ServDesk workflow; no production install or release is asserted.
 
-## Sprint 5B — Official SDK action contract tests (in review)
+## Sprint 5B — Official SDK action contract tests (merged, PR #16)
 
 Verify the actual plugin worker's registered actions using the official
 `@paperclipai/plugin-sdk` `createTestHarness`, not merely a homegrown
