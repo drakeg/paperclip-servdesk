@@ -1,7 +1,9 @@
 # Releases
 
-No tagged production release. Sprint 1 is a prerelease candidate until the
-official plugin SDK build, CI and isolated Paperclip install are verified.
+No tagged production release. Sprints 1–5B passed SDK build, unit,
+real-loopback HTTP, official SDK harness and Node 24/26 Docker smoke checks.
+A separately installed Paperclip host and genuine ServDesk end-to-end
+browser workflow are still unverified.
 
 Sprint 3 introduces explicit manual issue imports, but no production release; a concurrent-worker idempotency guarantee and isolated installation are pending.
 
