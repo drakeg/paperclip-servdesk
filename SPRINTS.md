@@ -48,7 +48,7 @@ across multiple worker processes**; multi-worker automation remains blocked
 until atomic host idempotency is available and tested. This Sprint is a
 manual pilot-only link, not production sync.
 
-## Sprint 4 — Human-reviewed ticket proposals (in review)
+## Sprint 4 — Human-reviewed ticket proposals (merged, PR #13)
 
 Add a manual proposal form alongside tickets already imported to Paperclip.
 Workers verify the Paperclip issue's company-scoped ServDesk origin before
@@ -68,8 +68,27 @@ proposal, background sync, or AI writeback. The ServDesk reviewer continues
 to have the only authority to change the ticket. Isolated multi-app test and
 release remain planned.
 
-## Sprint 5 — Release, install and pilot handoff (planned)
+## Sprint 5A — Real HTTP synthetic integration and Docker smoke (in review)
 
-Real isolated Paperclip-to-ServDesk end-to-end test, UI/permissions checks,
-install/upgrade/rollback guide and known compatibility constraints. Tag
-release only after verified plugin install; live rollout in Paperclip chat.
+Use an ephemeral localhost HTTP server implementing the documented ServDesk
+integration.v1 health, authenticated ticket list, proposal POST, and proposal
+status GET. Exercise the plugin's actual HTTP adapter against the server:
+health check, ticket preview, company-scoped issue creation, retry, proposal
+submission, ServDesk-side simulated human review, and status reconciliation.
+Test invalid credentials and cross-company isolation. No real customer
+records or external networking. Add Docker Compose as a disposable one-shot
+Node 24 test environment and execute it in GitHub Actions.
+
+Acceptance: Node 24+26 typecheck/Vitest/plugin build and Docker smoke pass.
+Keep clear distinction between synthetic HTTP fixture and a full deployed
+Paperclip/ServDesk workflow; no production install or release is asserted.
+
+## Sprint 5B — Isolated real host/plugin install and release (planned)
+
+Start a disposable Paperclip host compatible with the pinned SDK and a
+disposable ServDesk Django instance. Verify native plugin installation,
+settings/secret setup, browser-visible workflow, duplicate recovery,
+human approval round trip, rollback and LAN reachability. Then publish an
+installable release with compatibility matrix and known limitations. The
+user will activate it separately in the existing Paperclip chat after
+these gates pass.
