@@ -2,7 +2,7 @@
 # customer data, therefore no LAN port is needed.
 services:
   plugin-integration-tests:
-    image: node:24-bookworm-slim
+    image: node:26-bookworm-slim
     working_dir: /workspace
     volumes:
       - .:/workspace
