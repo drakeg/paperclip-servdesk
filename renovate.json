@@ -10,6 +10,16 @@
         "@types/node"
       ],
       "allowedVersions": "<25"
+    },
+    {
+      "description": "Preserve Node 24 as the default Docker Compose minimum; CI explicitly tests Node 26 through the NODE_IMAGE matrix.",
+      "matchManagers": [
+        "docker-compose"
+      ],
+      "matchPackageNames": [
+        "node"
+      ],
+      "allowedVersions": "<25"
     }
   ]
 }
