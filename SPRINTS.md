@@ -98,7 +98,24 @@ Docker Compose CI pass with the new harness test. This proves SDK surface
 compatibility with the pinned test package but not a real installed Paperclip
 server or browser UI.
 
-## Sprint 5C — Isolated real host/plugin install and release (planned)
+## Sprint 5C — Isolated real host installation and secure config (partially verified)
+
+**Verified on a separate Mac Docker test stack:** actual Paperclip
+`cc2eb016` host loaded the compiled native plugin and reported `ready`;
+actual host manifest and UI contributions reflected fixes #20 and #22.
+The isolated host rejected an invalid/plain credential config with HTTP 400.
+A separately built Django ServDesk test instance exposed
+`integration.v1` health over Docker networking and private LAN. Both QA
+URLs responded HTTP 200 from the host LAN address. The original Paperclip
+installation remained untouched. Details: [docs/ISOLATED_QA.md](docs/ISOLATED_QA.md).
+
+**Not yet verified:** a real saved Paperclip protected secret resolving into
+an authenticated Django ticket read, complete live issue import/proposal/
+staff approval readback, browser E2E, cross-device LAN accessibility,
+single-worker deployment enforcement, and rollback after an actual
+credentialed session. Tracked in #21. Do not claim production readiness.
+
+## Sprint 5D — Authenticated end-to-end workflow and release (planned)
 
 Start a disposable Paperclip host compatible with the pinned SDK and a
 disposable ServDesk Django instance. Verify native plugin installation,

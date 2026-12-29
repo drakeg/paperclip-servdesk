@@ -84,3 +84,15 @@ The minimum supported Node runtime remains 24.11+. CI runs TypeScript/Vitest/bui
 and disposable Docker Compose smoke under Node 24 **and** 26; the default
 local Compose test image remains Node24. Renovate major-version suggestions
 must not silently replace the minimum-supported runtime in the CI matrix.
+
+## Isolated host QA release gate
+
+Do not mutate the user's existing Paperclip or ServDesk installations during
+connector QA. A disposable Paperclip host and Django ServDesk instance with
+independent volumes are mandatory. After testing local-trusted access, restore
+authenticated private-LAN mode; never expose local-trusted over LAN. Verify
+new host and source compatibility, native installation and protected secret
+picker, real authenticated ticket import, human-reviewed proposal and actual
+status reconciliation before release. Distinguish host-LAN HTTP success from
+real testing on another device. The current honest test matrix and release
+blockers are recorded in docs/ISOLATED_QA.md and issue #21.
