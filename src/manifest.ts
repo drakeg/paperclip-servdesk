@@ -33,6 +33,7 @@ const manifest: PaperclipPluginManifestV1 = {
       },
       credentialSecretRef: {
         type: "string",
+        format: "secret-ref",
         title: "ServDesk credential secret reference",
         description: "Select a Paperclip protected secret reference, not a plaintext bearer token.",
         default: ""
@@ -52,12 +53,6 @@ const manifest: PaperclipPluginManifestV1 = {
         id: "servdesk-status",
         displayName: "ServDesk Connection",
         exportName: "DashboardWidget"
-      },
-      {
-        type: "settingsPage",
-        id: "servdesk-settings",
-        displayName: "ServDesk Connector",
-        exportName: "SettingsPage"
       }
     ]
   }
