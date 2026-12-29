@@ -26,6 +26,6 @@ an isolated real Paperclip host plus ServDesk, atomic multi-worker import
 idempotency or a verified single-worker pilot restriction, rollback testing,
 and private-LAN connectivity verification are still outstanding.
 
-Read [SPRINTS.md](SPRINTS.md), [BACKLOG.md](BACKLOG.md), and [AGENTS.md](AGENTS.md) for scope, compatibility, security and test acceptance criteria.
+Read [SPRINTS.md](SPRINTS.md), [BACKLOG.md](BACKLOG.md), [AGENTS.md](AGENTS.md), and the [isolated host QA runbook](docs/ISOLATED_QA.md) for compatibility, current verified tests, release blockers and local installation safety.
 
 This plugin is an independent package. It does not bundle or modify Paperclip, Workstead, Tickets or Hindsight. Maintained by Mad Mallard Solutions.
