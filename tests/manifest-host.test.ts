@@ -15,6 +15,12 @@ describe("real Paperclip host configuration compatibility", () => {
       type: "string",
       format: "secret-ref"
     });
+    const credential = schema.properties.credentialSecretRef as {pattern?: string;default?: unknown};
+    const pattern = new RegExp(credential.pattern!);
+    expect(pattern.test("sd1_" + "A".repeat(43))).toBe(false);
+    expect(pattern.test("plaintext_token")).toBe(false);
+    expect(pattern.test("9a2ef739-7b52-4147-a29b-9646fced1bb5")).toBe(true);
+    expect(credential).not.toHaveProperty("default");
     expect(schema.properties.servdeskBaseUrl).toMatchObject({type: "string"});
     expect(schema.properties.allowPrivateHttp).toMatchObject({type: "boolean"});
   });
