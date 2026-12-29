@@ -7,7 +7,7 @@ describe("real Paperclip host configuration compatibility", () => {
   };
   it("exposes the host-managed form instead of shadowing it with a display-only custom page", () => {
     expect(manifest.ui?.slots?.some(slot => slot.type === "settingsPage")).toBe(false);
-    expect(manifest.ui?.slots.some(slot => slot.type === "dashboardWidget")).toBe(true);
+    expect(manifest.ui?.slots?.some(slot => slot.type === "dashboardWidget")).toBe(true);
     expect(manifest.capabilities).toContain("instance.settings.register");
   });
   it("uses a protected secret-ref picker, not a plaintext string token", () => {
