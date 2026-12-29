@@ -34,9 +34,9 @@ const manifest: PaperclipPluginManifestV1 = {
       credentialSecretRef: {
         type: "string",
         format: "secret-ref",
+        pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
         title: "ServDesk credential secret reference",
-        description: "Select a Paperclip protected secret reference, not a plaintext bearer token.",
-        default: ""
+        description: "Select a Paperclip protected secret reference, not a plaintext bearer token."
       },
       allowPrivateHttp: {
         type: "boolean",
