@@ -96,3 +96,14 @@ manifest installed but failed this usability gate (credential was declared
 as a plain string, and the display-only settings slot suppressed the form).
 The fix is covered by a manifest regression test and must be retested against
 the isolated host before calling the configuration workflow verified.
+
+### API validation hardening
+
+An isolated Paperclip 0.3.1-compatible host confirmed that a raw string can
+otherwise be stored in the `secret-ref` config field when operators bypass
+Paperclip's UI and call the plugin config API directly. This plugin now
+requires the field to match the UUID format of a protected secret ID at the
+schema validation boundary, and its worker separately requires an actual
+`{type:"secret_ref",secretId:"..."}` binding. A raw `sd1_` bearer token
+therefore fails validation and must never be put in config JSON. Operators
+should use Paperclip's native secret picker and a company-scoped secret.
