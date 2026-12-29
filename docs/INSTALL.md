@@ -80,3 +80,19 @@ against a **synthetic** ServDesk fixture. This one-shot job exposes no
 network port, writes no customer data, and makes no request to either
 running installation. A passing synthetic test does not prove actual
 Paperclip SDK installation, production TLS, or LAN accessibility.
+
+## Actual host configuration form
+
+On the Paperclip plugin's **Settings** screen, use the built-in configuration
+form to set the ServDesk base URL and the protected credential field.
+The credential must use Paperclip's `format: "secret-ref"` picker, which
+produces an object `{type:"secret_ref",secretId:"..."}` behind the scenes.
+Never put a raw `sd1_` bearer token in a normal string setting or URL.
+The dashboard widget provides read-only connection verification and manual
+actions; it does **not** replace Paperclip's configuration form.
+
+An isolated Paperclip host installation confirmed that the earlier plugin
+manifest installed but failed this usability gate (credential was declared
+as a plain string, and the display-only settings slot suppressed the form).
+The fix is covered by a manifest regression test and must be retested against
+the isolated host before calling the configuration workflow verified.
